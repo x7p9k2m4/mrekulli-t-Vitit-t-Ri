@@ -1,0 +1,57 @@
+<div id="buttons-block" class="buttons">
+  <button class="gift-button" onclick="openGift(1)">Dhurata 1</button>
+  <button class="gift-button" onclick="openGift(2)">Dhurata 2</button>
+  <!-- ... до Dhurata 20 ... -->
+  <button class="gift-button" onclick="openGift(20)">Dhurata 20</button>
+</div>
+
+<div id="gift-text" class="gift-text hidden"></div>
+
+<script>
+  const gifts = {
+    1: "Qoftë ky Vit i Ri t’ju sjellë gëzim dhe siguri...\nMë 2 dhjetor... fitim të dyfishtë...\nGëzuar Vitin e Ri! 🎄✨",
+    2: "Qoftë dashuria dhe ngrohtësia...\nMë 3 dhjetor... pa komision...\nGëzuar Vitin e Ri! 🎉",
+    // ... заполненные тексты 3–19 ...
+    20: "Qoftë planet e mëdha...\nMë 5 dhjetor... strategjia “Milioner”...\nGëzuar Vitin e Ri! 🥂"
+  };
+
+  function openGift(number) {
+    const buttonsBlock = document.getElementById("buttons-block");
+    const textBlock = document.getElementById("gift-text");
+    const infoBlock = document.getElementById("already-opened"); // можно отсутствовать
+
+    // Если уже открывали — блокируем
+    if (localStorage.getItem("giftOpened") === "true") {
+      if (infoBlock) infoBlock.classList.remove("hidden");
+      buttonsBlock.querySelectorAll("button").forEach(btn => btn.disabled = true);
+      return;
+    }
+
+    const text = gifts[number];
+    if (!text) return; // нет текста — нет показа
+
+    textBlock.textContent = text;
+    textBlock.classList.remove("hidden");
+    buttonsBlock.querySelectorAll("button").forEach(btn => btn.disabled = true);
+
+    localStorage.setItem("giftOpened", "true");
+    localStorage.setItem("giftNumber", String(number));
+  }
+
+  // Автопоказ при повторном заходе
+  document.addEventListener("DOMContentLoaded", () => {
+    const buttonsBlock = document.getElementById("buttons-block");
+    const textBlock = document.getElementById("gift-text");
+    const infoBlock = document.getElementById("already-opened");
+
+    const opened = localStorage.getItem("giftOpened") === "true";
+    const saved = localStorage.getItem("giftNumber");
+
+    if (opened && saved && gifts[saved]) {
+      if (infoBlock) infoBlock.classList.remove("hidden");
+      textBlock.textContent = gifts[saved];
+      textBlock.classList.remove("hidden");
+      buttonsBlock.querySelectorAll("button").forEach(btn => btn.disabled = true);
+    }
+  });
+</script>
